@@ -35,7 +35,7 @@ export default function TermsPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-semibold text-ink">Terms of Service</h1>
           <p className="mt-2 text-sm text-muted">Effective date: August 3, 2026</p>
-          <p className="mt-1 text-sm text-muted">Last updated: October 17, 2026</p>
+          <p className="mt-1 text-sm text-muted">Last updated: November 11, 2026</p>
 
           <P>
             These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the MedMoods app and website (together, the
@@ -69,8 +69,9 @@ export default function TermsPage() {
 
           <H2>2. Your Account and Guest Use</H2>
           <P>
-            You can use core features as a guest without an email address. Guest data is tied to your browser, so
-            if you clear it before creating a full account, the data may be lost. If you create an account, keep
+            You can use core features as a guest without an email address. Guest data is linked to an anonymous
+            session on the device or browser you use. If you clear browser data or lose the app session before
+            linking it to an email account, you may not be able to recover that guest data. If you create an account, keep
             your password secure. You are responsible for activity under your account. Tell us right away at{" "}
             <Mail /> if you think someone else has accessed it.
           </P>

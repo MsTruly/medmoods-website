@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-semibold text-ink">Privacy Policy</h1>
           <p className="mt-2 text-sm text-muted">Effective date: August 3, 2026</p>
-          <p className="mt-1 text-sm text-muted">Last updated: October 17, 2026</p>
+          <p className="mt-1 text-sm text-muted">Last updated: November 11, 2026</p>
 
           <P>
             This Privacy Policy explains how MedMoods (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
               <li>Your private entries (medications, doses, side effects, moods, journal, supplements) are visible only to you and to Care Partners you choose.</li>
               <li>Community posts are shown without your name or any identifier.</li>
               <li>When you scan a medication label or barcode, the photo is read on your own device. It is never uploaded to us and never saved.</li>
-              <li>You can request a copy of your data and delete your account from the web Profile page; Android also has an in-app deletion path.</li>
+              <li>You can request a copy of your data and delete your account from the web Profile page. The next Android release will also include an in-app deletion path.</li>
             </UL>
           </div>
 
@@ -178,7 +178,7 @@ export default function PrivacyPage() {
           <H2>9. Your Choices and Rights</H2>
           <UL>
             <li><B>Access and download:</B> any signed-in user can download a complete copy of their data (JSON file) or a readable copy they can print or save as PDF, from Profile.</li>
-            <li><B>Correct:</B> edit your entries, posts, and comments at any time.</li>
+            <li><B>Correct:</B> use the available controls to correct your entries and community content, or contact us if you need help.</li>
             <li><B>Delete:</B> delete individual entries, posts, or comments, or request account deletion from web Profile or Android Settings. Before account deletion, we check Google Play billing through RevenueCat and cancel renewal of an active Play subscription, and we cancel any MedMoods Stripe subscription. Deleting an account alone does not cancel a Google Play subscription. If we cannot verify cancellation, automated deletion stops and you can contact us for help.</li>
             <li><B>Reminders:</B> turn email or push reminders on or off at any time.</li>
             <li><B>Care Partners:</B> revoke a Care Partner&rsquo;s access at any time.</li>
