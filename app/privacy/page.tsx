@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-semibold text-ink">Privacy Policy</h1>
           <p className="mt-2 text-sm text-muted">Effective date: August 3, 2026</p>
-          <p className="mt-1 text-sm text-muted">Last updated: September 28, 2026</p>
+          <p className="mt-1 text-sm text-muted">Last updated: October 17, 2026</p>
 
           <P>
             This Privacy Policy explains how MedMoods (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
               <li>Your private entries (medications, doses, side effects, moods, journal, supplements) are visible only to you and to Care Partners you choose.</li>
               <li>Community posts are shown without your name or any identifier.</li>
               <li>When you scan a medication label or barcode, the photo is read on your own device. It is never uploaded to us and never saved.</li>
-              <li>You can download all of your data or permanently delete your account from the Profile page at any time.</li>
+              <li>You can request a copy of your data and delete your account from the web Profile page; Android also has an in-app deletion path.</li>
             </UL>
           </div>
 
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
           <H2>1. Information We Collect</H2>
           <P><B>Information you give us.</B></P>
           <UL>
-            <li><B>Account details:</B> your email address and password (stored only as a secure hash), or the email address Google shares with us if you sign in with Google. Guest accounts have no email at all.</li>
+            <li><B>Account details:</B> your email address and password (stored only as a secure hash), or account information provided through Google sign-in, which may include your email, name, and profile image. Anonymous accounts have no email until you link one.</li>
             <li><B>Health information you record:</B> medications, doses and dose changes, start and stop dates, side effects and their severity, mood check-ins (mood, anxiety, energy, sleep and optional symptom tags), dose and refill reminders, journal entries, supplement logs, and notes.</li>
             <li><B>Community content:</B> posts, comments, reactions, saved posts, and reports you submit.</li>
             <li><B>Care Partner information:</B> the email address of anyone you invite and the notes a Care Partner writes.</li>
@@ -93,11 +93,11 @@ export default function PrivacyPage() {
           <UL>
             <li><B>Session cookies</B> that keep you signed in (see Section 7).</li>
             <li><B>Basic technical data</B> that our hosting providers log to run and secure the Service, such as IP address, browser type, and error logs.</li>
-            <li><B>Push notification tokens</B>, only if you turn on app notifications. These are used to deliver your reminders.</li>
+            <li><B>Browser push subscription details</B> (an endpoint and delivery keys), only if you enable web push. These are used to deliver browser reminders. Android daily reminders are scheduled locally on your device and do not register a push token with us.</li>
             <li><B>Bot-protection signals</B> collected by Cloudflare Turnstile on the sign-in, sign-up, guest and password-reset pages, used only to confirm you&rsquo;re a person and not an automated attack.</li>
             <li><B>Aggregate page-traffic statistics</B> from Vercel Analytics, which does not use cookies or build individual profiles.</li>
           </UL>
-          <P><B>Payment information.</B> Stripe collects card details directly. We receive only your subscription status and a Stripe customer reference, never your card number.</P>
+          <P><B>Payment information.</B> Stripe handles web purchases. Google Play handles Android in-app purchases, and RevenueCat helps us verify their subscription status. We receive billing status, product and transaction references, and the account identifier needed to provide MedMoods+; we do not receive your full payment card number.</P>
 
           <H2>2. How We Use Information</H2>
           <UL>
@@ -110,8 +110,8 @@ export default function PrivacyPage() {
             <li>To reply to you when you contact us.</li>
           </UL>
           <P>
-            We do <B>not</B> use your health information for advertising, marketing profiles, or selling to anyone,
-            and we do not use it to train AI models.
+            We do <B>not</B> use your health information for advertising, marketing profiles, or selling to anyone.
+            Text you choose to publish in the community is sent to moderation providers as described in Section 5.
           </P>
 
           <H2>3. Who Can See Your Information</H2>
@@ -129,8 +129,10 @@ export default function PrivacyPage() {
             <li><B>Supabase</B>: database, authentication, and scheduled tasks (such as reminders). This is where your data is stored.</li>
             <li><B>Vercel</B>: hosts the web app and provides cookie-free traffic statistics.</li>
             <li><B>Stripe</B>: payment processing for MedMoods+ (<a href="https://stripe.com/privacy" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">stripe.com/privacy</a>).</li>
+            <li><B>Google Play</B>: processes Android in-app subscriptions and provides purchase status.</li>
+            <li><B>RevenueCat</B>: verifies Android purchases and entitlements using a MedMoods account identifier and purchase information. We do not send your medication, mood, or journal entries to RevenueCat.</li>
             <li><B>Brevo</B>: sends account emails (sign-up confirmation, password reset) and the reminder emails you turn on.</li>
-            <li><B>Google</B>: optional &ldquo;Continue with Google&rdquo; sign-in. We receive only your email address.</li>
+            <li><B>Google</B>: optional &ldquo;Continue with Google&rdquo; sign-in. Google may share your email address and basic profile information, such as your name and profile image, with our authentication provider.</li>
             <li><B>OpenAI and Anthropic</B>: automated moderation of text you post publicly (Section 5).</li>
             <li><B>RxNorm (U.S. National Library of Medicine)</B>: medication name search when you type. Only the search term is sent.</li>
             <li><B>openFDA (U.S. Food and Drug Administration)</B>: looks up a medication from the barcode or NDC number found in a scan. Only that product number is sent, never your photo.</li>
@@ -177,7 +179,7 @@ export default function PrivacyPage() {
           <UL>
             <li><B>Access and download:</B> any signed-in user can download a complete copy of their data (JSON file) or a readable copy they can print or save as PDF, from Profile.</li>
             <li><B>Correct:</B> edit your entries, posts, and comments at any time.</li>
-            <li><B>Delete:</B> delete individual entries, posts, or comments, or permanently delete your account from Profile. Deleting your account cancels any subscription and removes your data from our active systems right away.</li>
+            <li><B>Delete:</B> delete individual entries, posts, or comments, or request account deletion from web Profile or Android Settings. Before account deletion, we check Google Play billing through RevenueCat and cancel renewal of an active Play subscription, and we cancel any MedMoods Stripe subscription. Deleting an account alone does not cancel a Google Play subscription. If we cannot verify cancellation, automated deletion stops and you can contact us for help.</li>
             <li><B>Reminders:</B> turn email or push reminders on or off at any time.</li>
             <li><B>Care Partners:</B> revoke a Care Partner&rsquo;s access at any time.</li>
             <li><B>Withdraw consent:</B> you can stop using the Service and delete your data at any time.</li>
@@ -207,11 +209,14 @@ export default function PrivacyPage() {
 
           <H2>11. How Long We Keep Data</H2>
           <P>
-            We keep your data for as long as your account exists. When you delete an entry or your account, it is
-            removed from our active systems immediately. Copies in our providers&rsquo; backups are overwritten on their
-            normal schedule (typically within 30 days). Payment records kept by Stripe follow Stripe&rsquo;s own legal
-            retention requirements. Guest accounts that are never used again may be deleted after 12 months of
-            inactivity.
+            We keep your MedMoods account data while your account exists. A completed account deletion removes the
+            account and associated records from our active systems and requests removal of the associated RevenueCat
+            customer record. To prevent a still-valid Google Play purchase from being restored into a different
+            MedMoods account after deletion, we keep a hashed purchase reference and the former account identifier
+            for about 30 days after that purchase expires, then remove them automatically. Copies in provider backups
+            are removed under those providers&rsquo; backup schedules.
+            Stripe and Google may retain transaction and payment records under their own legal obligations and
+            retention policies. Contact <Mail /> if you need details about a deletion request or remaining records.
           </P>
 
           <H2>12. Children</H2>

@@ -14,6 +14,21 @@ export default function ContactPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-semibold text-ink">Contact & Support</h1>
 
+          <section className="mt-8 rounded-2xl border-2 border-primary/30 bg-mint/40 p-6" aria-labelledby="delete-account-help">
+            <h2 id="delete-account-help" className="text-xl font-semibold text-ink">Delete your account or data</h2>
+            <ol className="mt-3 space-y-2 text-muted leading-relaxed list-decimal pl-5">
+              <li>Sign in at <a href="https://app.medmoods.com/profile" className="text-primary hover:underline">app.medmoods.com/profile</a>. You can download your data there before deleting it.</li>
+              <li>Open <strong>Delete account</strong>, read the billing notice, type <strong>DELETE</strong>, and confirm. The next Android release also has <strong>Settings → Delete account</strong>.</li>
+              <li>If you cannot sign in or want help deleting only particular records, email <a href="mailto:care@medmoods.com?subject=Data%20deletion%20request" className="text-primary hover:underline">care@medmoods.com</a> with the subject “Data deletion request.” We will verify that the request is yours.</li>
+            </ol>
+            <p className="mt-4 text-muted leading-relaxed">
+              Deleting a MedMoods account does not, by itself, cancel Google Play billing. Our deletion service checks for a Google Play subscription and cancels renewal before removing the account. It also cancels MedMoods Stripe web subscriptions. If cancellation cannot be verified, automated deletion stops and you can contact us. You can check or manage a Play subscription in <a href="https://play.google.com/store/account/subscriptions?package=com.medmoods.app" className="text-primary hover:underline">Google Play subscriptions</a>.
+            </p>
+            <p className="mt-3 text-muted leading-relaxed">
+              Successful account deletion removes your MedMoods login, medication cards, doses, side effects, moods, journal entries, reminders, community posts, and Care Partner access from our active systems. A hashed Play purchase reference and former account identifier may be kept for about 30 days after a remaining paid period ends to prevent the purchase being restored into another account. Provider backups follow their retention schedules; Google and Stripe may keep payment records under their own policies and legal duties. See our <Link href="/privacy" className="text-primary hover:underline">Privacy Policy</Link> for details.
+            </p>
+          </section>
+
           <h2 className="mt-10 text-xl font-semibold text-ink">Get in Touch</h2>
           <p className="mt-3 text-muted leading-relaxed">
             We'd love to hear from you — whether you have a question,

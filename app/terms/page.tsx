@@ -35,11 +35,11 @@ export default function TermsPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-semibold text-ink">Terms of Service</h1>
           <p className="mt-2 text-sm text-muted">Effective date: August 3, 2026</p>
-          <p className="mt-1 text-sm text-muted">Last updated: September 28, 2026</p>
+          <p className="mt-1 text-sm text-muted">Last updated: October 17, 2026</p>
 
           <P>
             These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the MedMoods app and website (together, the
-            &ldquo;Service&rdquo;), operated as a sole proprietorship under the name MedMoods (&ldquo;MedMoods,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo;
+            &ldquo;Service&rdquo;), operated under the name MedMoods (&ldquo;MedMoods,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo;
             or &ldquo;our&rdquo;). By creating an account, using the Service as a guest, or otherwise accessing it, you agree
             to these Terms and to our <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a>.
             If you do not agree, please do not use the Service.
@@ -118,13 +118,13 @@ export default function TermsPage() {
 
           <H2>7. MedMoods+ Subscriptions</H2>
           <UL>
-            <li><B>Price:</B> $7.99 per month or $49.99 per year, plus any applicable taxes. Prices shown at checkout apply.</li>
-            <li><B>Free trial:</B> accounts that have never had MedMoods+ can start one 7-day free trial per account. A payment method is optional when you start the trial. To keep MedMoods+ after the trial, add a payment method before it ends; your subscription then starts and you are charged the plan price when the trial ends unless you cancel before then. If there is no payment method on file when the trial ends, your subscription is cancelled and you are not charged. Accounts that are not eligible for a trial are charged when they subscribe, and checkout shows which applies before you pay.</li>
-            <li><B>Automatic renewal:</B> subscriptions renew automatically at the end of each billing period and your payment method is charged until you cancel.</li>
-            <li><B>Cancel anytime:</B> in the app under Profile &rarr; Manage subscription. Cancellation takes effect at the end of the current billing period, and you keep MedMoods+ until then.</li>
-            <li><B>Refunds:</B> you may request a refund within 7 days of purchase by emailing <Mail />. Other refunds are at our discretion unless the law requires them.</li>
+            <li><B>Price:</B> web plans are $7.99 per month or $49.99 per year, plus applicable taxes. Android Google Play shows the price and billing period before purchase; the price shown at checkout applies.</li>
+            <li><B>Web free trial:</B> eligible web accounts may receive one 7-day MedMoods+ trial. The web checkout shows whether a trial applies and when charges start. Do not assume an Android Google Play purchase includes a trial unless Google Play explicitly shows one before you confirm.</li>
+            <li><B>Automatic renewal:</B> paid subscriptions renew at the end of each billing period until canceled, subject to the terms shown by the billing provider.</li>
+            <li><B>Cancel anytime:</B> manage a web Stripe subscription through the web Profile page. Manage an Android subscription through Google Play, including the link in Android Settings. Canceling normally stops the next renewal; access may continue until the current paid period ends.</li>
+            <li><B>Refunds:</B> Google Play purchases follow Google Play&rsquo;s refund process and applicable law. For a web Stripe purchase, contact <Mail /> about a refund request; applicable law may provide additional rights.</li>
             <li><B>Price changes:</B> we will tell you before a price change affects your subscription, and you can cancel before it takes effect.</li>
-            <li><B>Payments</B> are processed by Stripe. We never see or store your full card number.</li>
+            <li><B>Payments:</B> Stripe processes web purchases; Google Play processes Android in-app purchases. RevenueCat helps verify Android entitlements. We do not see or store your full card number.</li>
           </UL>
 
           <H2>8. Reminders and Notifications</H2>
@@ -136,8 +136,11 @@ export default function TermsPage() {
 
           <H2>9. Ending Your Use of MedMoods</H2>
           <P>
-            You can delete your account at any time from Profile. This permanently removes your data as described
-            in the Privacy Policy and cancels any subscription. We may suspend or end access for anyone who breaks
+            You can request account deletion from the web Profile page or Android Settings. The deletion flow checks
+            and cancels Google Play renewal through RevenueCat and cancels any MedMoods Stripe subscription before
+            removing account data. Deleting an account by itself does not cancel Google Play billing. If billing
+            cancellation cannot be verified, automated deletion stops and you can contact <Mail /> for help. Our
+            Privacy Policy describes deletion and retention. We may suspend or end access for anyone who breaks
             these Terms, misuses the Service, or puts others at risk. When reasonable, we will give notice first.
           </P>
 
