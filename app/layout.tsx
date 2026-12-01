@@ -6,9 +6,9 @@ export const metadata: Metadata = {
   description:
     "Track medications, experiences, reminders, and wellness. Share what matters. Stay in control.",
   icons: {
-    icon: "/brand-icon.svg",
-    shortcut: "/brand-icon.svg",
-    apple: "/brand-icon.svg",
+    icon: { url: "/medmoods-icon-v2-48.png", sizes: "48x48", type: "image/png" },
+    shortcut: "/medmoods-icon-v2-48.png",
+    apple: { url: "/medmoods-icon-v2-180.png", sizes: "180x180" },
   },
 };
 
