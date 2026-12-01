@@ -141,14 +141,12 @@ export default function DownloadPage() {
               >
                 Coming Soon on iOS
               </button>
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                className="w-64 select-none rounded-xl bg-muted/15 px-6 py-3.5 text-sm font-medium text-muted cursor-not-allowed sm:w-56"
+              <a
+                href="https://play.google.com/store/apps/details?id=com.medmoods.app"
+                className="w-64 rounded-xl bg-primary px-6 py-3.5 text-sm font-medium text-white hover:bg-primary-dark sm:w-56"
               >
-                Coming Soon on Android
-              </button>
+                Download on Google Play
+              </a>
             </div>
           </div>
         </section>

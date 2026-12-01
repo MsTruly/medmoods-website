@@ -70,12 +70,12 @@ export default function Home() {
                           Real Experiences. Real People.
             </p>
             <div className="mt-10">
-              <Link
-                href="#"
+              <a
+                href="https://play.google.com/store/apps/details?id=com.medmoods.app"
                 className="inline-block rounded-full bg-primary px-8 py-3 text-white font-medium hover:bg-primary-dark transition-colors"
               >
-                Download the App
-              </Link>
+                Download on Google Play
+              </a>
             </div>
           </div>
         </section>
