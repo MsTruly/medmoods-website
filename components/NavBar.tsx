@@ -7,7 +7,7 @@ import Logo from "@/components/Logo";
 const desktopLinks = [
   { href: "/features", label: "Features" },
   { href: "/about", label: "About" },
-  { href: "/terms", label: "Terms" },
+  { href: "/#demo", label: "See it in action" },
   { href: "/privacy", label: "Privacy" },
 ];
 
@@ -17,7 +17,8 @@ const mobileLinks = [
   ...desktopLinks,
   webAppLink,
   { href: "/community-guidelines", label: "Community Guidelines" },
-    { href: "/download", label: "Download" },
+    { href: "/download", label: "Get MedMoods" },
+  { href: "/terms", label: "Terms" },
 ];
 
 export default function NavBar() {
@@ -65,7 +66,7 @@ export default function NavBar() {
             href="/download"
               className="rounded-full bg-primary px-4 py-1.5 font-medium text-white transition-colors hover:bg-primary-dark"
               >
-                Download
+                Get MedMoods
                 </Link>
         </nav>
 
