@@ -7,7 +7,6 @@ export default function PromoVideo() {
         <p className="text-xs font-bold uppercase tracking-widest text-[#A6DBD0]">Meet MedMoods</p>
         <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Your medication journey, in one place.</h2>
         <p className="mt-5 max-w-md text-base leading-relaxed text-[#D6EAE6]">Record your experiences, explore the community and organize the details you want to discuss with your healthcare provider.</p>
-        <div className="mt-8"><AccessButtons light /></div>
       </div>
       <figure className="mx-auto w-full max-w-2xl rounded-2xl border border-white/20 bg-[#0B2625] p-3 shadow-2xl">
         <video className="aspect-video w-full rounded-xl bg-black" controls playsInline preload="none" poster="/medmoods-walkthrough-poster.jpg" aria-label="MedMoods app walkthrough">
@@ -16,9 +15,10 @@ export default function PromoVideo() {
           Your browser does not support video playback.
         </video>
         <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-[#D6EAE6]">
-          <span>MedMoods walkthrough · 1 min 11 sec · Sample data</span>
+          <span>MedMoods walkthrough · 1 min 11 sec</span>
           <a href="/medmoods-walkthrough.mp4" className="underline underline-offset-4">Open video</a>
         </figcaption>
+        <div className="mt-4" role="group" aria-label="Get MedMoods"><AccessButtons light /></div>
         <details className="mt-3 text-sm text-[#D6EAE6]">
           <summary className="cursor-pointer">Read the transcript</summary>
           <p className="mt-2"><a href="/medmoods-walkthrough-transcript.txt" className="underline underline-offset-4">Open the walkthrough transcript</a></p>
