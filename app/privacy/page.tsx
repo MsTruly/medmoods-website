@@ -54,7 +54,7 @@ export default function PrivacyPage() {
               <li>Your private entries (medications, doses, side effects, moods, journal, supplements) are visible only to you and to Care Partners you choose.</li>
               <li>Community posts are shown without your name or any identifier.</li>
               <li>When you scan a medication label or barcode, the photo is read on your own device. It is never uploaded to us and never saved.</li>
-              <li>You can request a copy of your data and delete your account from the web Profile page. The next Android release will also include an in-app deletion path.</li>
+              <li>You can request a copy of your data or request account deletion from the web Profile page. See Section 9 for deletion options.</li>
             </UL>
           </div>
 
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
           <UL>
             <li><B>Access and download:</B> any signed-in user can download a complete copy of their data (JSON file) or a readable copy they can print or save as PDF, from Profile.</li>
             <li><B>Correct:</B> use the available controls to correct your entries and community content, or contact us if you need help.</li>
-            <li><B>Delete:</B> delete individual entries, posts, or comments, or request account deletion from web Profile or Android Settings. Before account deletion, we check Google Play billing through RevenueCat and cancel renewal of an active Play subscription, and we cancel any MedMoods Stripe subscription. Deleting an account alone does not cancel a Google Play subscription. If we cannot verify cancellation, automated deletion stops and you can contact us for help.</li>
+            <li><B>Delete:</B> delete individual entries, posts, or comments, or request account deletion from web Profile. Android users can also use the web Profile page or contact us for assistance. Before account deletion, we check Google Play billing through RevenueCat and cancel renewal of an active Play subscription, and we cancel any MedMoods Stripe subscription. Deleting an account alone does not cancel a Google Play subscription. If we cannot verify cancellation, automated deletion stops and you can contact us for help.</li>
             <li><B>Reminders:</B> turn email or push reminders on or off at any time.</li>
             <li><B>Care Partners:</B> revoke a Care Partner&rsquo;s access at any time.</li>
             <li><B>Withdraw consent:</B> you can stop using the Service and delete your data at any time.</li>
@@ -221,7 +221,7 @@ export default function PrivacyPage() {
 
           <H2>12. Children</H2>
           <P>
-            MedMoods is intended for adults 18 and older. We do not knowingly collect information from anyone under
+            MedMoods is intended for adults ages 18 and over. Google Play displays a separate content rating of Teen (Diverse Content: Discretion Advised; Users Interact, In-App Purchases). This content rating does not change the minimum age to use MedMoods. We do not knowingly collect information from anyone under
             18. If you believe a minor has created an account, contact <Mail /> and we will delete it.
           </P>
 
