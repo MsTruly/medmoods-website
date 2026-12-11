@@ -5,10 +5,12 @@ import Footer from "@/components/Footer";
 import PromoVideo from "@/components/PromoVideo";
 import { AccessButtons, AccessNote, PrivacyNote, WEB_APP } from "@/components/CampaignAccess";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const features = [
-  {n:"01", title:"Track your medication experiences", body:"Record medications, doses, side effects and personal observations. Keep the details you want to remember together.", image:"/new-card.png", alt:"Medication tracking screen"},
-  {n:"02", title:"Connect through shared experiences", body:"Read and share personal medication experiences with the community. Posts do not display your name, email or account ID.", image:"/feed.png", alt:"MedMoods community feed"},
-  {n:"03", title:"Prepare for conversations with your doctor", body:"With MedMoods+, create a PDF summary of your medication history and side effects to share at your next appointment.", image:"/journey.png", alt:"Medication journey screen"},
+  {title:"See what’s on your schedule", body:"Home shows your next scheduled dose when you have one. Log how you feel with a free daily mood check-in.", image:"/today-home.jpg", alt:"Today dashboard with the next scheduled dose and daily mood check-in"},
+  {title:"Connect through shared experiences", body:"Read and share personal medication experiences with the community. Posts do not display your name, email or account ID.", image:"/feed.png", alt:"MedMoods community feed"},
+  {title:"Prepare for conversations with your doctor", body:"With MedMoods+, create a PDF summary of your medication history and side effects to share at your next appointment.", image:"/journey.png", alt:"Medication journey screen"},
 ];
 const questions = [
   ["Is MedMoods a medical advice app?","No. MedMoods helps you record and share personal medication experiences. It does not diagnose, prescribe or recommend treatment."],
@@ -34,7 +36,7 @@ export default function Home() {
           <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[2rem] bg-[#D7ECE6] px-5 py-8 sm:min-h-[510px]">
             <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full border-[45px] border-white/25" aria-hidden="true"/>
             <div className="relative flex items-center justify-center gap-3 sm:gap-6">
-              <Image priority src="/new-card.png" alt="Track medications in MedMoods" width={220} height={390} className="w-[42%] max-w-[220px] -rotate-3 rounded-[1.4rem] border-4 border-white bg-white object-contain shadow-xl"/>
+              <Image priority src="/today-home.jpg" alt="Today dashboard in MedMoods" width={220} height={390} className="w-[42%] max-w-[220px] -rotate-3 rounded-[1.4rem] border-4 border-white bg-white object-contain shadow-xl"/>
               <Image priority src="/feed.png" alt="Explore the MedMoods community" width={220} height={390} className="mt-8 w-[42%] max-w-[220px] rotate-3 rounded-[1.4rem] border-4 border-white bg-white object-contain shadow-xl"/>
             </div>
           </div>
@@ -49,7 +51,7 @@ export default function Home() {
           <p className="text-xs font-bold uppercase tracking-widest text-primary-dark">How it works</p>
           <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-ink sm:text-5xl">Your experience, on your terms.</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {features.map(f=><article key={f.n} className="flex flex-col overflow-hidden rounded-3xl border border-primary/10 bg-[#F5FAF8]"><div className="p-6"><p className="text-sm font-bold text-primary-dark">{f.n}</p><h3 className="mt-3 text-xl font-bold text-ink">{f.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted">{f.body}</p></div><div className="mt-auto flex justify-center bg-[#E3F1EC] px-4 pt-6"><Image src={f.image} alt={f.alt} width={200} height={350} className="h-[310px] w-auto max-w-full rounded-t-2xl border-4 border-b-0 border-white object-contain shadow-lg"/></div></article>)}
+            {features.map(f=><article key={f.title} className="flex flex-col overflow-hidden rounded-3xl border border-primary/10 bg-[#F5FAF8]"><div className="p-6"><h3 className="text-xl font-bold text-ink">{f.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted">{f.body}</p></div><div className="mt-auto flex justify-center bg-[#E3F1EC] px-4 pt-6"><Image src={f.image} alt={f.alt} width={200} height={350} className="h-[310px] w-auto max-w-full rounded-t-2xl border-4 border-b-0 border-white object-contain shadow-lg"/></div></article>)}
           </div>
           <div className="mt-8"><Link href="/features" className="font-semibold text-primary-dark underline underline-offset-4">Explore all features</Link></div>
         </div>
@@ -63,7 +65,7 @@ export default function Home() {
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-5xl"><h2 className="text-center text-4xl font-bold tracking-tight text-ink">Start free. Upgrade when you're ready.</h2><div className="mt-9 grid gap-5 md:grid-cols-2">
           <article className="rounded-3xl border border-primary/20 p-7"><h3 className="text-2xl font-bold text-ink">MedMoods Free</h3><p className="mt-4 text-4xl font-bold text-primary-dark">$0</p><p className="mt-3 text-muted">Medication cards, community experiences and daily mood check-ins.</p><a href={WEB_APP} className="mt-6 inline-block rounded-xl border border-primary-dark px-5 py-3 font-semibold text-primary-dark">Start free</a></article>
-          <article className="rounded-3xl bg-[#164B47] p-7 text-white"><h3 className="text-2xl font-bold">MedMoods+</h3><p className="mt-4 text-4xl font-bold">$7.99<span className="text-base font-normal"> / month</span></p><p className="mt-2 text-[#D6EAE6]">or $49.99 / year on the web</p><p className="mt-4 text-[#D6EAE6]">Detailed mood and symptom tracking, advanced trends, PDF summaries and Care Partner access.</p><a href={WEB_APP+"/paywall"} className="mt-6 inline-block rounded-xl bg-white px-5 py-3 font-semibold text-primary-dark">Explore MedMoods+</a><p className="mt-4 text-xs text-[#D6EAE6]">Android pricing is shown in Google Play before purchase. Applicable taxes may apply.</p></article>
+          <article className="rounded-3xl bg-[#164B47] p-7 text-white"><h3 className="text-2xl font-bold">MedMoods+</h3><p className="mt-4 text-xl font-semibold">Monthly and yearly plans</p><p className="mt-4 text-[#D6EAE6]">Detailed mood and symptom tracking, advanced trends, PDF summaries and Care Partner access.</p><a href={WEB_APP+"/paywall"} className="mt-6 inline-block rounded-xl bg-white px-5 py-3 font-semibold text-primary-dark">Explore MedMoods+</a><p className="mt-4 text-xs text-[#D6EAE6]">See your price and any eligible offer at web checkout or in Google Play before subscribing.</p></article>
         </div></div>
       </section>
       <section className="bg-[#F5FAF8] px-5 py-16 sm:px-8"><div className="mx-auto max-w-3xl"><h2 className="text-3xl font-bold tracking-tight text-ink">Common questions</h2><div className="mt-6 divide-y divide-primary/10">{questions.map(([q,a])=><details key={q} className="py-4"><summary className="cursor-pointer font-semibold text-ink">{q}</summary><p className="mt-3 leading-relaxed text-muted">{a}</p></details>)}</div><Link href="/faq" className="mt-4 inline-block font-semibold text-primary-dark underline underline-offset-4">More help and FAQs</Link></div></section>

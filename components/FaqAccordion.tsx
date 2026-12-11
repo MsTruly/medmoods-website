@@ -6,27 +6,27 @@ const faqs = [
   {
     question: "What is MedMoods?",
     answer:
-      "MedMoods is a medication experience tracking and sharing platform. You can log your own medication experiences privately, read real experiences other people have shared, and track your wellness — all without revealing your identity.",
+      "MedMoods is a medication experience tracking and sharing platform. Record your medications, side effects, and daily mood. Home shows your next scheduled dose when one is set, and Community is where people share their individual experiences.",
   },
   {
     question: "Can I use MedMoods without downloading the app?",
     answer:
-      "Yes! MedMoods is available as a web app at app.medmoods.com. You can track medications, browse experiences, and access all features from any browser.",
+      "Yes. Open app.medmoods.com on your iPhone, Android device, tablet, or computer. The Android app is also available on Google Play.",
   },
   {
     question: "Is my data private?",
     answer:
-      "Yes. All posts are anonymous and no personal information is ever displayed. You can use MedMoods without creating an account. If you do create an account, it's only for syncing your data across devices — never for identification.",
+      "Your medication cards are personal. Choose what to post in Community and, with MedMoods+, which cards to share with a Care Partner. Read our Privacy Policy for details about how we handle data.",
   },
   {
     question: "Is MedMoods really anonymous?",
     answer:
-      "Yes. You can use MedMoods without an email, name, or any identifying information. All posts are anonymous by default. Creating an account is optional and only needed for features like care partner sharing.",
+      "Community posts do not display your name, email, or account ID. Avoid including identifying details in what you write.",
   },
   {
-    question: "Do I need to create an account?",
+    question: "Do I need to provide an email to start?",
     answer:
-      "No. MedMoods is designed to work without an account. You can browse, post, react, and track medications as a guest. Creating an account is optional and only needed if you want to sync your data across devices or protect it from loss.",
+      "Adults 18 and older can start with an anonymous guest account without providing an email. Link an email or sign in to make your account easier to recover and use across devices.",
   },
   {
     question: "What is MedMoods+?",
@@ -36,7 +36,7 @@ const faqs = [
   {
     question: "How much does MedMoods+ cost?",
     answer:
-      "MedMoods+ is $7.99/month or $49.99/year (save 48%), and accounts that haven’t had MedMoods+ before get a 7-day free trial (one per account, no payment details needed to start). You can use all core features for free, including the daily mood check-in — premium unlocks the full mood tracker, dose and refill reminders, trends, medication timelines, journal, PDF export, and care partner access.",
+      "Daily mood check-ins, medication cards, and Community are free. MedMoods+ offers monthly and yearly plans. Check your price, billing terms, and any trial you qualify for at web checkout or in Google Play before subscribing.",
   },
   {
     question: "How do I report a post?",
@@ -56,7 +56,7 @@ const faqs = [
   {
     question: "What is a care partner?",
     answer:
-      "A care partner is a trusted person — like a family member, partner, or caregiver — who you invite to view your medication experience cards. You control exactly what they can see, and you can revoke access at any time. This feature is available with MedMoods+.",
+      "A care partner is a trusted person — like a family member, partner, or caregiver — who you invite to view your medication experience cards. You control exactly what they can see, and you can revoke access at any time. Inviting and sharing with a Care Partner requires MedMoods+ for the person sharing.",
   },
   {
     question: "How do I contact support?",

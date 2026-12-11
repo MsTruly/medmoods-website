@@ -56,7 +56,7 @@ export default function CommunityGuidelinesPage() {
           <h2 className="mt-10 text-xl font-semibold text-ink">5. Your Privacy</h2>
           <ul className="mt-3 space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-primary">
             <li>All posts are anonymous — no names, emails, or personal information are displayed</li>
-            <li>You can use MedMoods without creating an account</li>
+            <li>Adults 18 and older can start with a guest account without providing an email</li>
             <li>
               Read our full{" "}
               <a href="/privacy" className="text-primary hover:underline">
