@@ -3,6 +3,9 @@ import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Privacy Policy — MedMoods",
+  description: "Learn how MedMoods handles personal information and medication experience data.",
+  alternates: { canonical: "/privacy" },
+  openGraph: { url: "https://www.medmoods.com/privacy", description: "Learn how MedMoods handles personal information and medication experience data." },
 };
 
 const Mail = () => (
