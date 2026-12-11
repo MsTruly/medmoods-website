@@ -7,7 +7,7 @@ export default function Footer() {
         <p className="text-sm text-muted">
           &copy; {new Date().getFullYear()} MedMoods. All rights reserved.
         </p>
-                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm md:flex-nowrap md:justify-end">
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm md:justify-end">
           <Link href="/features" className="text-muted hover:text-primary transition-colors">
             Features
           </Link>
@@ -20,6 +20,8 @@ export default function Footer() {
           <Link href="/privacy" className="text-muted hover:text-primary transition-colors">
             Privacy Policy
           </Link>
+          <Link href="/cookies" className="text-muted hover:text-primary transition-colors">Cookie Policy</Link>
+          <a href="https://app.medmoods.com/#privacy-settings" className="text-muted hover:text-primary transition-colors">Privacy Settings</a>
           <Link href="/community-guidelines" className="text-muted hover:text-primary transition-colors">
             Community Guidelines
           </Link>
