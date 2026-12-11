@@ -64,7 +64,7 @@ export default function TermsPage() {
           <H2>1. Who Can Use MedMoods</H2>
           <P>
             You must be at least 18 years old and able to form a binding contract to use the Service. By using
-            MedMoods you confirm that you meet these requirements.
+            MedMoods you confirm that you meet these requirements. The Google Play Teen content rating describes content suitability and does not change account eligibility.
           </P>
 
           <H2>2. Your Account and Guest Use</H2>
@@ -137,7 +137,7 @@ export default function TermsPage() {
 
           <H2>9. Ending Your Use of MedMoods</H2>
           <P>
-            You can request account deletion from the web Profile page or Android Settings. The deletion flow checks
+            You can request account deletion from the web Profile page. Android users can also use the web Profile page or contact us for assistance. The deletion flow checks
             and cancels Google Play renewal through RevenueCat and cancels any MedMoods Stripe subscription before
             removing account data. Deleting an account by itself does not cancel Google Play billing. If billing
             cancellation cannot be verified, automated deletion stops and you can contact <Mail /> for help. Our
