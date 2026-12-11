@@ -2,139 +2,75 @@ import Link from "next/link";
 import Image from "next/image";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import PromoVideo from "@/components/PromoVideo";
+import { AccessButtons, AccessNote, PrivacyNote, WEB_APP } from "@/components/CampaignAccess";
 
-function PillIcon() {
-    return (
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="9" width="20" height="8" rx="4" stroke="#2D7A77" strokeWidth="1.8" />
-                <line x1="12" y1="9" x2="12" y2="17" stroke="#2D7A77" strokeWidth="1.8" />
-          </svg>
-        );
-}
-
-function CommunityIcon() {
-    return (
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="3" width="13" height="8" rx="4" stroke="#2D7A77" strokeWidth="1.6" />
-                <path d="M5 11l-1 3 4-2.3" stroke="#2D7A77" strokeWidth="1.6" strokeLinejoin="round" />
-                <rect x="8" y="11" width="14" height="9" rx="4.5" stroke="#2D7A77" strokeWidth="1.6" />
-                <path d="M12 20l-0.7 2.5 4-2.2" stroke="#2D7A77" strokeWidth="1.6" strokeLinejoin="round" />
-          </svg>
-        );
-}
-
-function CareIcon() {
-    return (
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="6" cy="7" r="3" stroke="#2D7A77" strokeWidth="1.8" />
-                <path d="M2 18c0-3.2 1.8-5.5 4-5.5s4 2.3 4 5.5" stroke="#2D7A77" strokeWidth="1.8" strokeLinecap="round" />
-                <circle cx="18" cy="7" r="3" stroke="#2D7A77" strokeWidth="1.8" />
-                <path d="M14 18c0-3.2 1.8-5.5 4-5.5s4 2.3 4 5.5" stroke="#2D7A77" strokeWidth="1.8" strokeLinecap="round" />
-                <line x1="9.5" y1="12" x2="14.5" y2="12" stroke="#2D7A77" strokeWidth="1.6" strokeDasharray="2 2" strokeLinecap="round" />
-          </svg>
-        );
-}
+export const metadata = { alternates: { canonical: "/" } };
 
 const features = [
-  {
-    title: "Track Medications",
-    description:
-      "Log your experiences, side effects, and dosage changes in one simple, private timeline.",
-    Icon: PillIcon,
-  },
-  {
-    title: "Community Support",
-    description:
-      "Share your journey anonymously and learn from others navigating similar treatments.",
-    Icon: CommunityIcon,
-  },
-  {
-    title: "Care Partner Access",
-    description:
-      "Invite trusted people to view the parts of your journey you choose to share.",
-    Icon: CareIcon,
-  },
+  {title:"See what’s on your schedule", body:"Home shows your next scheduled dose when you have one. Log how you feel with a free daily mood check-in.", image:"/today-home.jpg", alt:"Today dashboard with the next scheduled dose and daily mood check-in"},
+  {title:"Connect through shared experiences", body:"Read and share personal medication experiences with the community. Posts do not display your name, email or account ID.", image:"/feed.png", alt:"MedMoods community feed"},
+  {title:"Prepare for conversations with your doctor", body:"With MedMoods+, create a PDF summary of your medication history and side effects to share at your next appointment.", image:"/journey.png", alt:"Medication journey screen"},
 ];
-
+const questions = [
+  ["Is MedMoods a medical advice app?","No. MedMoods helps you record and share personal medication experiences. It does not diagnose, prescribe or recommend treatment."],
+  ["Can I use MedMoods on my iPhone?","Yes, use the web app in your browser. Android users can also download MedMoods from Google Play."],
+  ["Do I need to provide my email to get started?","You can begin with an anonymous account without providing an email. Linking an email helps you recover your account and access subscription options."],
+  ["Who can use MedMoods?","MedMoods is intended for adults aged 18 and older. The Google Play content rating is separate from account eligibility."],
+];
 export default function Home() {
-  return (
-    <>
-      <NavBar />
-      <main>
-        <section className="relative overflow-hidden px-6 pt-20 pb-24 text-center">
-          <div className="mx-auto max-w-2xl">
-            <h1 className="text-5xl sm:text-6xl font-bold text-primary-dark tracking-tight">
-              MedMoods
-            </h1>
-            <p className="mt-6 text-lg text-muted">
-                          Real Experiences. Real People.
-            </p>
-            <div className="mt-10">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.medmoods.app"
-                className="inline-block rounded-full bg-primary px-8 py-3 text-white font-medium hover:bg-primary-dark transition-colors"
-              >
-                Download on Google Play
-              </a>
+  return <>
+    <NavBar />
+    <main>
+      <section className="overflow-hidden bg-[#EEF7F4] px-5 py-14 sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary-dark">Your medication experience platform</p>
+            <h1 className="mt-5 text-5xl font-bold leading-[1.06] tracking-tight text-[#163E3C] sm:text-6xl">Your medication experience matters.</h1>
+            <p className="mt-5 text-xl font-semibold text-primary-dark">Real Experiences. Real People.</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">Track how your medications make you feel, connect through shared experiences, and prepare for more informed conversations with your healthcare provider.</p>
+            <div className="mt-8"><AccessButtons /></div>
+            <div className="mt-4"><AccessNote /></div>
+            <a href="#demo" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-dark underline underline-offset-4">See MedMoods in action <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[2rem] bg-[#D7ECE6] px-5 py-8 sm:min-h-[510px]">
+            <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full border-[45px] border-white/25" aria-hidden="true"/>
+            <div className="relative flex items-center justify-center gap-3 sm:gap-6">
+              <Image priority src="/today-home.jpg" alt="Today dashboard in MedMoods" width={220} height={390} className="w-[42%] max-w-[220px] -rotate-3 rounded-[1.4rem] border-4 border-white bg-white object-contain shadow-xl"/>
+              <Image priority src="/feed.png" alt="Explore the MedMoods community" width={220} height={390} className="mt-8 w-[42%] max-w-[220px] rotate-3 rounded-[1.4rem] border-4 border-white bg-white object-contain shadow-xl"/>
             </div>
           </div>
-        </section>
-
-        <section className="px-6 pb-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-3xl font-bold text-ink tracking-tight">
-              See MedMoods in Action
-            </h2>
-            <div className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 md:flex-wrap md:justify-center md:overflow-visible md:pb-0">
-              <div className="flex shrink-0 snap-center flex-col items-center gap-2">
-                <Image
-                  src="/feed.png"
-                  alt="Community Feed"
-                  width={250}
-                  height={400}
-                  className="h-[400px] w-auto rounded-2xl border border-gray-200 object-cover shadow-lg"
-                />
-                <p className="text-sm text-muted">Community Feed</p>
-              </div>
-              <div className="flex shrink-0 snap-center flex-col items-center gap-2">
-                <Image
-                  src="/compose.png"
-                  alt="Share Your Experience"
-                  width={250}
-                  height={400}
-                  className="h-[400px] w-auto rounded-2xl border border-gray-200 object-cover shadow-lg"
-                />
-                <p className="text-sm text-muted">Share Your Experience</p>
-              </div>
-              <div className="flex shrink-0 snap-center flex-col items-center gap-2">
-                <Image
-                  src="/profile.png"
-                  alt="Your Profile"
-                  width={250}
-                  height={400}
-                  className="h-[400px] w-auto rounded-2xl border border-gray-200 object-cover shadow-lg"
-                />
-                <p className="text-sm text-muted">Your Profile</p>
-              </div>
-            </div>
+        </div>
+      </section>
+      <section className="border-y border-primary/10 bg-white px-5 py-5">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-10 gap-y-3 text-center text-sm font-semibold text-primary-dark"><span>Medication experience tracking</span><span>Anonymous community posting</span><span>No medical advice</span><span>Web &amp; Android access</span></div>
+      </section>
+      <PromoVideo />
+      <section id="features" className="scroll-mt-24 bg-white px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary-dark">How it works</p>
+          <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-ink sm:text-5xl">Your experience, on your terms.</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {features.map(f=><article key={f.title} className="flex flex-col overflow-hidden rounded-3xl border border-primary/10 bg-[#F5FAF8]"><div className="p-6"><h3 className="text-xl font-bold text-ink">{f.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted">{f.body}</p></div><div className="mt-auto flex justify-center bg-[#E3F1EC] px-4 pt-6"><Image src={f.image} alt={f.alt} width={200} height={350} className="h-[310px] w-auto max-w-full rounded-t-2xl border-4 border-b-0 border-white object-contain shadow-lg"/></div></article>)}
           </div>
-        </section>
-
-        <section className="px-6 pb-24">
-          <div className="mx-auto max-w-6xl grid gap-6 sm:grid-cols-3">
-            {features.map(({ title, description, Icon }) => (
-              <div key={title} className="rounded-2xl bg-white p-8 shadow-sm">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-mint">
-                  <Icon />
-                </div>
-                <h3 className="mt-6 text-lg font-semibold text-ink">{title}</h3>
-                <p className="mt-2 text-sm text-muted">{description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  );
+          <div className="mt-8"><Link href="/features" className="font-semibold text-primary-dark underline underline-offset-4">Explore all features</Link></div>
+        </div>
+      </section>
+      <section className="bg-[#E9F4EF] px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+          <div><p className="text-xs font-bold uppercase tracking-widest text-primary-dark">Privacy matters</p><h2 className="mt-3 text-4xl font-bold tracking-tight text-ink">Share what you choose.</h2><p className="mt-4 leading-relaxed text-muted">Your medication history is personal. MedMoods lets you choose what to publish in the community and which medication cards to share with trusted Care Partners.</p><Link href="/privacy" className="mt-5 inline-block font-semibold text-primary-dark underline underline-offset-4">Read our privacy policy</Link></div>
+          <div className="grid gap-3">{["Community posts do not display your name, email or account ID.","Start with an anonymous account, without an email.","Our privacy policy prohibits selling your data or using health information for advertising.","MedMoods+ Care Partner access can be revoked."].map(t=><div key={t} className="flex items-start gap-3 rounded-xl bg-white p-4 text-sm leading-relaxed text-ink"><span aria-hidden="true" className="font-bold text-primary-dark">✓</span>{t}</div>)}</div>
+        </div>
+      </section>
+      <section className="bg-white px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-5xl"><h2 className="text-center text-4xl font-bold tracking-tight text-ink">Start free. Upgrade when you're ready.</h2><div className="mt-9 grid gap-5 md:grid-cols-2">
+          <article className="rounded-3xl border border-primary/20 p-7"><h3 className="text-2xl font-bold text-ink">MedMoods Free</h3><p className="mt-4 text-4xl font-bold text-primary-dark">$0</p><p className="mt-3 text-muted">Medication cards, community experiences and daily mood check-ins.</p><a href={WEB_APP} className="mt-6 inline-block rounded-xl border border-primary-dark px-5 py-3 font-semibold text-primary-dark">Start free</a></article>
+          <article className="rounded-3xl bg-[#164B47] p-7 text-white"><h3 className="text-2xl font-bold">MedMoods+</h3><p className="mt-4 text-xl font-semibold">Monthly and yearly plans</p><p className="mt-4 text-[#D6EAE6]">Detailed mood and symptom tracking, advanced trends, PDF summaries and Care Partner access.</p><a href={WEB_APP+"/paywall"} className="mt-6 inline-block rounded-xl bg-white px-5 py-3 font-semibold text-primary-dark">Explore MedMoods+</a><p className="mt-4 text-xs text-[#D6EAE6]">See your price and any eligible offer at web checkout or in Google Play before subscribing.</p></article>
+        </div></div>
+      </section>
+      <section className="bg-[#F5FAF8] px-5 py-16 sm:px-8"><div className="mx-auto max-w-3xl"><h2 className="text-3xl font-bold tracking-tight text-ink">Common questions</h2><div className="mt-6 divide-y divide-primary/10">{questions.map(([q,a])=><details key={q} className="py-4"><summary className="cursor-pointer font-semibold text-ink">{q}</summary><p className="mt-3 leading-relaxed text-muted">{a}</p></details>)}</div><Link href="/faq" className="mt-4 inline-block font-semibold text-primary-dark underline underline-offset-4">More help and FAQs</Link></div></section>
+      <section className="bg-[#123D3B] px-5 py-16 text-white sm:px-8"><div className="mx-auto max-w-4xl text-center"><h2 className="text-4xl font-bold tracking-tight">Your medication experience starts here.</h2><p className="mt-3 text-lg text-[#D6EAE6]">Real Experiences. Real People.</p><div className="mt-8 flex justify-center"><AccessButtons light /></div><p className="mt-4 text-sm text-[#D6EAE6]">For adults 18 and older.</p></div></section>
+      <div className="mx-auto max-w-5xl px-5 py-7"><PrivacyNote /></div>
+    </main><Footer />
+  </>;
 }

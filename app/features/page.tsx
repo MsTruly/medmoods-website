@@ -388,7 +388,7 @@ export default function FeaturesPage() {
                 Free Features
               </h2>
               <p className="mt-2 text-muted">
-                No account required. Start using MedMoods immediately.
+                Get started as a guest without providing an email.
               </p>
             </div>
 

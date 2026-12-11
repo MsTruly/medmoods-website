@@ -24,7 +24,7 @@ export default function AboutPage() {
 
           <h2 className="mt-10 text-xl font-semibold text-ink">What We Offer</h2>
           <h3 className="mt-6 text-base font-semibold text-ink">
-            Free features (available to everyone, no account required)
+            Free features for adults 18 and older
           </h3>
           <ul className="mt-3 space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-primary">
             <li>Browse and share anonymous medication and supplement experiences</li>
