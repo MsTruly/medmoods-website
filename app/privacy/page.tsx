@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-semibold text-ink">Privacy Policy</h1>
           <p className="mt-2 text-sm text-muted">Effective date: August 3, 2026</p>
-          <p className="mt-1 text-sm text-muted">Last updated: November 11, 2026</p>
+          <p className="mt-1 text-sm text-muted">Last updated: December 11, 2026</p>
 
           <P>
             This Privacy Policy explains how MedMoods (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
             <li><B>Basic technical data</B> that our hosting providers log to run and secure the Service, such as IP address, browser type, and error logs.</li>
             <li><B>Browser push subscription details</B> (an endpoint and delivery keys), only if you enable web push. These are used to deliver browser reminders. Android daily reminders are scheduled locally on your device and do not register a push token with us.</li>
             <li><B>Bot-protection signals</B> collected by Cloudflare Turnstile on the sign-in, sign-up, guest and password-reset pages, used only to confirm you&rsquo;re a person and not an automated attack.</li>
-            <li><B>Aggregate page-traffic statistics</B> from Vercel Analytics, which does not use cookies or build individual profiles.</li>
+            <li><B>Optional aggregate page-traffic statistics</B> from Vercel Analytics on approved public web application pages, only when you accept optional analytics. Vercel describes this service as cookieless.</li>
           </UL>
           <P><B>Payment information.</B> Stripe handles web purchases. Google Play handles Android in-app purchases, and RevenueCat helps us verify their subscription status. We receive billing status, product and transaction references, and the account identifier needed to provide MedMoods+; we do not receive your full payment card number.</P>
 
@@ -127,7 +127,7 @@ export default function PrivacyPage() {
           <P>We use a small number of providers who process data on our behalf and may use it only to provide their service to us:</P>
           <UL>
             <li><B>Supabase</B>: database, authentication, and scheduled tasks (such as reminders). This is where your data is stored.</li>
-            <li><B>Vercel</B>: hosts the web app and provides cookie-free traffic statistics.</li>
+            <li><B>Vercel</B>: hosts the websites and provides optional cookieless traffic statistics on approved public web application pages.</li>
             <li><B>Stripe</B>: payment processing for MedMoods+ (<a href="https://stripe.com/privacy" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">stripe.com/privacy</a>).</li>
             <li><B>Google Play</B>: processes Android in-app subscriptions and provides purchase status.</li>
             <li><B>RevenueCat</B>: verifies Android purchases and entitlements using a MedMoods account identifier and purchase information. We do not send your medication, mood, or journal entries to RevenueCat.</li>
@@ -156,12 +156,8 @@ export default function PrivacyPage() {
             Service. There are no advertising cookies or trackers in MedMoods.
           </P>
 
-          <H2>7. Cookies</H2>
-          <P>
-            MedMoods uses cookies only to keep you signed in. We do not use advertising or cross-site tracking
-            cookies. Signing out removes the session cookie from your browser and signs you out on your other
-            devices.
-          </P>
+          <H2>7. Cookies and Browser Storage</H2>
+          <P>We use essential browser technologies for authentication and security. Optional analytics on approved public web application pages are disabled unless you accept. Your preference is stored in your browser; you can change it in Privacy Settings. We do not use advertising cookies or cross-site behavioral tracking. See our <a href="/cookies" className="text-primary hover:underline">Cookie Policy</a> for details.</P>
 
           <H2>8. How We Protect Your Data</H2>
           <UL>
