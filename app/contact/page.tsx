@@ -4,6 +4,9 @@ import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Contact & Support — MedMoods",
+  description: "Contact MedMoods support for account, privacy and product questions.",
+  alternates: { canonical: "/contact" },
+  openGraph: { url: "https://www.medmoods.com/contact", description: "Contact MedMoods support for account, privacy and product questions." },
 };
 
 export default function ContactPage() {
