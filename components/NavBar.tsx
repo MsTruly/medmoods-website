@@ -7,6 +7,7 @@ import Logo from "@/components/Logo";
 const desktopLinks = [
   { href: "/features", label: "Features" },
   { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
   { href: "/#demo", label: "See it in action" },
   { href: "/privacy", label: "Privacy" },
 ];
@@ -49,7 +50,7 @@ export default function NavBar() {
           <span className="font-semibold text-ink text-lg">MedMoods</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm text-muted">
+        <nav className="hidden md:flex items-center gap-4 text-sm text-muted lg:gap-6">
           {desktopLinks.map((link) => (
             <Link
               key={link.href}
