@@ -305,18 +305,53 @@ export const draftArticles: Article[] = [
 
 export const featuredSlug = "how-to-start-a-medication-journal";
 
-const imageByCategory: Record<string, { image: string; imageAlt: string }> = {
-  "Medication tracking": { image: "/insight/medication-routine.jpg", imageAlt: "Hands organizing medication beside a teal glass of water" },
-  "Mood tracking": { image: "/today-home.jpg", imageAlt: "MedMoods Today screen with the daily mood check-in" },
-  "Side effects": { image: "/medication-card-details-png.png", imageAlt: "A medication card in MedMoods" },
-  "Doctor visits": { image: "/journey.png", imageAlt: "MedMoods Journey screen" },
-  Community: { image: "/feed.png", imageAlt: "MedMoods Community screen" },
+const launchCovers: Partial<Record<string, { image: string; imageAlt: string }>> = {
+  "how-to-start-a-medication-journal": {
+    image: "/insight/medication-routine.jpg",
+    imageAlt: "Hands organizing medication beside a teal glass of water",
+  },
+  "how-to-track-medication-side-effects": {
+    image: "/insight/side-effects.jpg",
+    imageAlt: "A hand writing an observation in a notebook beside a clock",
+  },
+  "prepare-for-a-medication-review-appointment": {
+    image: "/insight/appointment.jpg",
+    imageAlt: "A patient showing a written list to a clinician",
+  },
+  "what-to-record-when-starting-a-new-medication": {
+    image: "/insight/starting.jpg",
+    imageAlt: "A medication bottle, folded leaflet, and glass of water in morning light",
+  },
+  "how-to-keep-track-of-multiple-medications": {
+    image: "/insight/multiple.jpg",
+    imageAlt: "Three closed medication containers arranged beside a checklist",
+  },
+  "how-to-describe-medication-side-effects-to-your-doctor": {
+    image: "/insight/describe.jpg",
+    imageAlt: "A person explaining a concern to a pharmacist",
+  },
+  "how-to-track-your-mood-while-taking-medication": {
+    image: "/insight/mood.jpg",
+    imageAlt: "A person pausing by a window with a notebook",
+  },
+  "medication-tracking-apps-features-that-matter": {
+    image: "/insight/apps.jpg",
+    imageAlt: "A person holding a smartphone at a sunlit desk",
+  },
+  "how-to-create-a-personal-medication-timeline": {
+    image: "/insight/timeline.jpg",
+    imageAlt: "Colored tabs marking dates in a paper planner",
+  },
+  "how-to-share-medication-experiences-anonymously": {
+    image: "/insight/community.jpg",
+    imageAlt: "Three adults in conversation in a library",
+  },
 };
 
 export function articleImage(article: Article) {
   return article.image && article.imageAlt
     ? { image: article.image, imageAlt: article.imageAlt }
-    : imageByCategory[article.category] ?? imageByCategory["Medication tracking"];
+    : launchCovers[article.slug];
 }
 
 export function readingTime(article: Article) {

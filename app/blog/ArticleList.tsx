@@ -4,14 +4,15 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-type ArticleSummary = { slug: string; title: string; description: string; category: string; image: string; imageAlt: string; minutes: number };
+type ArticleSummary = { slug: string; title: string; description: string; category: string; image?: string; minutes: number };
 
-export default function ArticleList({ articles }: { articles: ArticleSummary[] }) {
+export default function ArticleList({ articles, featuredSlug }: { articles: ArticleSummary[]; featuredSlug: string }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const categories = [...new Set(articles.map((article) => article.category))].sort();
   const search = query.trim().toLowerCase();
   const results = articles.filter((article) =>
+    (search || category || article.slug !== featuredSlug) &&
     (!category || article.category === category) &&
     [article.title, article.description, article.category].join(" ").toLowerCase().includes(search)
   );
@@ -38,10 +39,12 @@ export default function ArticleList({ articles }: { articles: ArticleSummary[] }
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {results.map((article) => (
           <article key={article.slug} className="overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-sm">
-            <Link href={`/blog/${article.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] bg-[#E5F1EB]">
-              <Image src={article.image} alt="" fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
-                className={article.image.startsWith("/insight/") ? "object-cover object-[50%_65%]" : "object-contain object-top pt-4"} />
-            </Link>
+            {article.image && (
+              <div className="relative aspect-[16/10] bg-[#E5F1EB]">
+                <Image src={article.image} alt="" fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover" />
+              </div>
+            )}
             <div className="p-5">
               <p className="text-sm font-semibold text-primary-dark">{article.category} · {article.minutes} min read</p>
               <h3 className="mt-2 text-xl font-bold leading-tight">

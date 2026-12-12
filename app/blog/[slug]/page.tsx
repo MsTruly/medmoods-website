@@ -23,21 +23,21 @@ async function getArticle(params: ArticlePageProps["params"]) {
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const article = await getArticle(params);
   const title = `${article.title} | ${blogName}`;
-  const { image, imageAlt } = articleImage(article);
+  const cover = articleImage(article);
   const path = `/blog/${article.slug}`;
 
   return {
     title,
     description: article.description,
     alternates: { canonical: path },
-    openGraph: { title, description: article.description, url: path, type: "article", siteName: "MedMoods", images: [{ url: image, alt: imageAlt }], publishedTime: article.publishedAt, modifiedTime: article.updatedAt },
-    twitter: { card: "summary_large_image", title, description: article.description, images: [image] },
+    openGraph: { title, description: article.description, url: path, type: "article", siteName: "MedMoods", images: cover ? [{ url: cover.image, alt: cover.imageAlt }] : ["/opengraph-image"], publishedTime: article.publishedAt, modifiedTime: article.updatedAt },
+    twitter: { card: "summary_large_image", title, description: article.description, images: [cover?.image ?? "/opengraph-image"] },
   };
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const article = await getArticle(params);
-  const { image, imageAlt } = articleImage(article);
+  const cover = articleImage(article);
   const related = (await publicArticles()).filter(({ slug }) => slug !== article.slug).sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category)).slice(0, 3);
   const dateLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
   const articleUrl = `${siteUrl}/blog/${article.slug}`;
@@ -46,7 +46,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     "@type": "BlogPosting",
     headline: article.title,
     description: article.description,
-    image: new URL(image, siteUrl).href,
+    image: cover ? new URL(cover.image, siteUrl).href : undefined,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     articleSection: article.category,
@@ -71,9 +71,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <p className="mt-4 text-sm text-muted"><Link href="/blog/editorial" className="underline underline-offset-4">MedMoods Editorial Team</Link> · {readingTime(article)} min read</p>
             {article.publishedAt && <p className="mt-2 text-sm text-muted">Published <time dateTime={article.publishedAt}>{dateLabel.format(new Date(article.publishedAt))}</time>{article.updatedAt && article.updatedAt !== article.publishedAt && <> · Updated <time dateTime={article.updatedAt}>{dateLabel.format(new Date(article.updatedAt))}</time></>}</p>}
           </header>
-          <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-xl bg-[#E5F1EB]">
-            <Image src={image} alt={imageAlt} fill priority sizes="(min-width: 768px) 640px, 100vw" className={image.startsWith("/insight/") ? "object-cover object-[50%_65%]" : "object-contain object-top pt-4"} />
-          </div>
+          {cover && <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-xl bg-[#E5F1EB]">
+            <Image src={cover.image} alt={cover.imageAlt} fill priority sizes="(min-width: 768px) 640px, 100vw" className="object-cover" />
+          </div>}
           {article.sections.map((section) => (
             <section key={section.heading} className="mt-7">
               <h2 className="text-xl font-bold">{section.heading}</h2>
