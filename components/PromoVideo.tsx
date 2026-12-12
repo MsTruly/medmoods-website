@@ -1,5 +1,7 @@
 import { AccessButtons } from "./CampaignAccess";
 
+const walkthroughVideoId = "xOrHAPH3bl4";
+
 export default function PromoVideo() {
   return <section id="demo" className="scroll-mt-24 bg-[#123D3B] px-5 py-16 text-white sm:px-8 sm:py-24">
     <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
@@ -9,14 +11,18 @@ export default function PromoVideo() {
         <p className="mt-5 max-w-md text-base leading-relaxed text-[#D6EAE6]">Record your experiences, explore the community and organize the details you want to discuss with your healthcare provider.</p>
       </div>
       <figure className="mx-auto w-full max-w-2xl rounded-2xl border border-white/20 bg-[#0B2625] p-3 shadow-2xl">
-        <video className="aspect-video w-full rounded-xl bg-black" controls playsInline preload="none" poster="/medmoods-walkthrough-poster.jpg" aria-label="MedMoods app walkthrough">
-          <source src="/medmoods-walkthrough.mp4" type="video/mp4" />
-          <track kind="captions" src="/medmoods-walkthrough.en.vtt" srcLang="en" label="English" />
-          Your browser does not support video playback.
-        </video>
+        <iframe
+          className="block aspect-video min-h-[200px] w-full rounded-xl bg-black"
+          title="MedMoods app walkthrough"
+          src={`https://www.youtube-nocookie.com/embed/${walkthroughVideoId}?playsinline=1`}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+        />
         <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-[#D6EAE6]">
-          <span>MedMoods walkthrough · 1 min 11 sec</span>
-          <a href="/medmoods-walkthrough.mp4" className="underline underline-offset-4">Open video</a>
+          <span>MedMoods walkthrough</span>
+          <a href={`https://www.youtube.com/watch?v=${walkthroughVideoId}`} className="underline underline-offset-4">Watch on YouTube</a>
         </figcaption>
         <div className="mt-4" role="group" aria-label="Get MedMoods"><AccessButtons light /></div>
         <details className="mt-3 text-sm text-[#D6EAE6]">
