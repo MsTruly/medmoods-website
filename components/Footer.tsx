@@ -7,12 +7,15 @@ export default function Footer() {
         <p className="text-sm text-muted">
           &copy; {new Date().getFullYear()} MedMoods. All rights reserved.
         </p>
-                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm md:flex-nowrap md:justify-end">
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm md:justify-end">
           <Link href="/features" className="text-muted hover:text-primary transition-colors">
             Features
           </Link>
           <Link href="/about" className="text-muted hover:text-primary transition-colors">
             About
+          </Link>
+          <Link href="/blog" className="text-muted hover:text-primary transition-colors">
+            MedMoods Insights
           </Link>
           <Link href="/terms" className="text-muted hover:text-primary transition-colors">
             Terms of Service

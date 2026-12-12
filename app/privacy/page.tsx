@@ -108,6 +108,7 @@ export default function PrivacyPage() {
             <li>To process MedMoods+ subscriptions.</li>
             <li>To secure the Service, prevent abuse, and fix problems.</li>
             <li>To reply to you when you contact us.</li>
+            <li>If you subscribe to MedMoods Insights, we keep your email address and signup date to send the newsletter. You can withdraw consent by contacting <Mail /> or using the unsubscribe link in a newsletter email.</li>
           </UL>
           <P>
             We do <B>not</B> use your health information for advertising, marketing profiles, or selling to anyone.
