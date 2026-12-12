@@ -183,6 +183,83 @@ articles.push(
   },
 );
 
+const launchExercises = [
+  [
+    "Try a two-line observation log",
+    [
+      "Use one line for the medication and a second line for the observation. For example: ‘Medication A, usual morning amount, taken around 8. At 10:30, nausea made me leave my desk for fifteen minutes.’ An entry can say ‘time unknown’ or ‘duration uncertain.’ That makes clear which details come from memory and which you recorded at the time.",
+      "If you’re describing several different symptoms, start a separate entry for each one. Then you can answer questions such as whether something happened more than once, or whether it happened at different times on different days. Bring the original notes if a brief summary would leave out something important."
+    ]
+  ],
+  [
+    "Copy this journal prompt",
+    [
+      "Write four short lines: ‘Date and time,’ ‘What I took or what changed,’ ‘What I noticed in my day,’ and ‘Question for my next visit.’ If you have an ordinary day, write ‘no new observation’ when that reflects your experience. Leave the entry blank for a day you didn’t check in.",
+      "At the end of a week, read the entries once and mark one change you can describe clearly. Keep the journal private by default and make a shorter copy if you want to share it. The copy might contain two dates, one observation, and one question. The original can hold any details you want to keep to yourself."
+    ]
+  ],
+  [
+    "Prepare a one-page visit note",
+    [
+      "Divide the page into three parts: the current list, the changes you want to discuss, and your questions. Use the top of the page for the item you most want time to discuss. If you take any medicine only occasionally, note when you last used it if you can remember.",
+      "If you tend to forget instructions after a visit, leave space for the plan in your own words. Check with the clinician that you understood it correctly. For a video or phone visit, place your list and the names of your pharmacy and usual prescribers within reach before joining. Ask how to share anything the clinic wants to review."
+    ]
+  ],
+  [
+    "Use the first week to establish a record",
+    [
+      "On the first day, keep the entry focused on information you can verify from your label or visit notes. On later days, add observations under those original details. If you discover that your first entry was incomplete, update the record with what you confirm and preserve anything that still needs an answer.",
+      "When you review the week, use three questions: What did I notice for the first time? What happened again? Which observation most affected my routine? Write the answers in your own words. A dated summary makes it easier to describe your experience even if several weeks pass before the follow-up."
+    ]
+  ],
+  [
+    "Make a version you can share",
+    [
+      "Try these column names: medication or supplement, strength, current directions, usual time, and notes or questions. Put the date at the top. Keep appointment questions out of the directions column so the list stays easy to scan.",
+      "If you keep a list on your phone and also carry a paper copy, choose one version as the one you update first. After a change, make a fresh copy or cross out the old date to avoid handing someone the wrong version. If a brand is unfamiliar, keep the label photo with your private notes and let your clinician or pharmacist confirm it."
+    ]
+  ],
+  [
+    "Use a short opening sentence",
+    [
+      "Try this pattern: ‘I noticed [what happened] on [date or approximate time]. It changed [part of my day]. I took [medication] around [time, if known]. What information would help you review this?’ You can use the sentence as the opening of a conversation, then offer your notes.",
+      "If a question comes up between visits, have your medication list and contact information handy when you call. Ask which details matter for the next check-in and where your notes should go. A short record of the conversation, with the date and the person you spoke with, can help you follow the plan you were given."
+    ]
+  ],
+  [
+    "Review one week without filling in gaps",
+    [
+      "Look back at the words or ratings you picked and jot down one date you’d like to remember. For example: ‘Thursday felt harder than most days this week. I had slept poorly and was facing a deadline.’ Keep the rating, the context, and your best memory of the medication timing as separate details.",
+      "Bring the record to a visit if it helps you explain a change. You can start with the impact you noticed, such as a change in concentration or sleep, and then walk through the dates you saved. If you have concerns about how a medication is affecting your mood, discuss them with a healthcare professional."
+    ]
+  ],
+  [
+    "Try a five-minute comparison",
+    [
+      "Enter a fictional medication and check whether you can find it again from the home screen, correct the strength, and see when it was last updated. Try adding a short note and finding it from the history. If you use more than one device, check that the features you picked are available on each.",
+      "Decide what would make you stop using the app: too much typing, reminders that are hard to adjust, or unclear sharing permissions. Test that part early. If you need information for a visit, check whether a printed or shared copy includes dates and enough context for someone else to read."
+    ]
+  ],
+  [
+    "Make a three-entry example",
+    [
+      "Imagine three entries: ‘May 5, started Medication A,’ ‘May 8, noticed a change during my morning routine,’ and ‘May 12, discussed the change at a follow-up.’ Each entry tells you what kind of event it is and when it happened. The example leaves room to add an exact time later if that detail matters.",
+      "When you prepare a summary, preserve the distinction between records and observations. A medication event might come from a prescription label or clinician’s instructions. A note about how you felt comes from your experience. When you describe a pattern, refer to the actual dated observations you have."
+    ]
+  ],
+  [
+    "Do a final privacy pass",
+    [
+      "Read the draft from the perspective of someone who knows you. Could they identify you from a unique combination of details such as a workplace, exact date, location, or unusual life event? You can make the timing approximate, describe the experience more generally, or keep that detail in a private note.",
+      "If you’re sharing about someone else, leave out their health details unless you have permission to share them. Keep the discussion about personal experience and use the platform’s reporting tools if a response exposes information or gives unsafe instructions. Review the community rules before posting screenshots or photos."
+    ]
+  ]
+] satisfies [string, string[]][];
+
+for (const [index, [heading, paragraphs]] of launchExercises.entries()) {
+  articles[index].sections.push({ heading, paragraphs });
+}
+
 export const draftArticles: Article[] = [
   {
     slug: "why-personal-medication-experiences-matter", title: "Why Personal Medication Experiences Matter", category: "Community",

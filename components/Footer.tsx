@@ -15,7 +15,7 @@ export default function Footer() {
             About
           </Link>
           <Link href="/blog" className="text-muted hover:text-primary transition-colors">
-            MedMoods Insight
+            MedMoods Insights
           </Link>
           <Link href="/terms" className="text-muted hover:text-primary transition-colors">
             Terms of Service
