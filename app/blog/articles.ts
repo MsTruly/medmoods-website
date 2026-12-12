@@ -1,9 +1,13 @@
-export const blogName = "MedMoods Insight";
+export const blogName = "MedMoods Insights";
 export const blogDescription =
   "Practical guides for tracking, reflecting on, and talking about your medication experiences.";
 
-type Article = {
+export type Article = {
   slug: string;
+  image?: string;
+  imageAlt?: string;
+  publishedAt?: string;
+  updatedAt?: string;
   title: string;
   description: string;
   category: string;
@@ -14,7 +18,7 @@ type Article = {
 export const articles: Article[] = [
   {
     slug: "how-to-track-medication-side-effects",
-    title: "How to Track Your Medication Side Effects",
+    title: "How to Track Medication Side Effects",
     description: "A simple way to record what you notice, when it happens, and how it affects your day.",
     category: "Side effects",
     sections: [
@@ -43,7 +47,7 @@ export const articles: Article[] = [
   },
   {
     slug: "how-to-start-a-medication-journal",
-    title: "How to Start a Medication Journal",
+    title: "How to Start a Medication Journal: A Complete Guide",
     description: "Set up a journal you can keep up with, even on days when you only have a minute.",
     category: "Medication tracking",
     sections: [
@@ -100,3 +104,145 @@ export const articles: Article[] = [
     source: { label: "National Institute on Aging · How to prepare for a doctor’s appointment", href: "https://www.nia.nih.gov/health/medical-care-and-appointments/how-prepare-doctors-appointment" },
   },
 ];
+
+const fdaList = { label: "FDA · Create and keep a medication list", href: "https://www.fda.gov/consumers/consumer-updates/create-and-keep-medication-list-your-health" };
+const fdaEffects = { label: "FDA · Finding and learning about side effects", href: "https://www.fda.gov/drugs/find-information-about-drug/finding-and-learning-about-side-effects-adverse-reactions" };
+const niaVisit = { label: "National Institute on Aging · How to prepare for a doctor’s appointment", href: "https://www.nia.nih.gov/health/medical-care-and-appointments/how-prepare-doctors-appointment" };
+const takingMedicines = { label: "MedlinePlus · Taking multiple medicines safely", href: "https://medlineplus.gov/ency/patientinstructions/000883.htm" };
+
+articles.push(
+  {
+    slug: "what-to-record-when-starting-a-new-medication", title: "What to Record When Starting a New Medication",
+    description: "Make a short starting note, then capture changes in a format you can share at a follow-up.", category: "Medication tracking",
+    source: fdaEffects,
+    sections: [
+      { heading: "Make a starting note", paragraphs: ["Record the name and strength from the label, the date you started, and the directions you were given. Write down who you can contact with questions. If you’re unsure about a label or direction, ask your pharmacist or clinician to clarify it.", "Add a sentence about what daily life was like around the time you started. You might note the part of your routine you wanted to discuss at your next visit, such as sleep, appetite, or getting through an afternoon at work."] },
+      { heading: "Use an entry you can make in under a minute", paragraphs: ["Start with the date, what you actually noticed, and when it happened. If you remember when you took the medication, record that separately. A fictional example: ‘Wednesday, mid-afternoon. Felt sleepy during a meeting. Took the medication around breakfast.’", "Record positive changes and ordinary days too. If your routine changed, add a separate line with the context. Keep uncertainties in the entry so your record reflects what you actually know."] },
+      { heading: "Bring one observation and one question", paragraphs: ["Before a follow-up, choose a recent entry and one earlier example. Write one question you can ask out loud, such as ‘What would you like me to keep tracking before we meet again?’"] },
+    ],
+  },
+  {
+    slug: "how-to-keep-track-of-multiple-medications", title: "How to Keep Track of Multiple Medications",
+    description: "Build a single medication list with a clear place for changes, refills, and questions.", category: "Medication tracking",
+    source: fdaList,
+    sections: [
+      { heading: "Give each medication one row", paragraphs: ["Copy the exact name and strength from each label. For each row, record how often you take it and which clinician prescribed it, if applicable. Include over-the-counter products and supplements. If a label is confusing, put it on your questions list.", "Keep one editable version of the list and date any copy you share. A clear date lets you tell whether a printed copy or an old message reflects the current list."] },
+      { heading: "Keep changes and refill details separate", paragraphs: ["Use a second section for changes, including the date and what you were told. If a medication is no longer current, move its row to a past section so you can still find the history when asked.", "Use a small checklist for administrative items such as contacting a pharmacy, picking up a refill, or confirming which prescriber to call. Keep these tasks separate from the dose directions."] },
+      { heading: "Review the list before an appointment", paragraphs: ["Compare your list against the containers or pharmacy records you have. Make a short note about anything you can’t reconcile and ask your pharmacist or clinician to review it."] },
+    ],
+  },
+  {
+    slug: "how-to-describe-medication-side-effects-to-your-doctor", title: "How to Describe Medication Side Effects to Your Doctor",
+    description: "Turn scattered observations into a short, specific explanation for your next conversation.", category: "Side effects",
+    source: fdaEffects,
+    sections: [
+      { heading: "Start with a description someone else can picture", paragraphs: ["Name what happened in everyday language and give one example of what it affected. ‘I had to stop reading after ten minutes’ gives more detail than ‘I felt off.’ Add when you first noticed it and whether it is recurring.", "Have the medication name and strength handy. If you’re unsure whether the medication and the symptom are connected, say so plainly."] },
+      { heading: "Organize timing before the call or visit", paragraphs: ["Choose one early example and one recent example. For each, write down when it happened, how long it lasted, and which details you’re unsure about. If other changes happened around the same time, make a separate note.", "A fictional opener: ‘I first noticed this on Tuesday, and it happened again Thursday. Both times I needed to step away from work for about twenty minutes. Can we talk through what you’d like me to record?’"] },
+      { heading: "Write down the next point of contact", paragraphs: ["Before ending the conversation, ask whom to call if the issue recurs and when they would like to hear from you. Add those instructions to your notes."] },
+    ],
+  },
+  {
+    slug: "how-to-track-your-mood-while-taking-medication", title: "How to Track Your Mood While Taking Medication",
+    description: "Build a simple check-in around how you felt and what was happening that day.", category: "Mood tracking",
+    source: { label: "National Institute of Mental Health · Mental health medications", href: "https://www.nimh.nih.gov/health/topics/mental-health-medications" },
+    sections: [
+      { heading: "Pick a repeatable check-in", paragraphs: ["Choose a moment you already tend to pause, such as after dinner. Record the date and choose a word or rating that feels right to you. Pair it with a short note only when there’s something worth remembering.", "Use the same scale if you want to look back across several days. For example, choose one word on a five-point scale and include a sentence about how it showed up in your day."] },
+      { heading: "Leave space for context", paragraphs: ["Note major changes in your routine on a separate line. That might include a travel day, a busy schedule, poor sleep, or a medication change already discussed with your clinician.", "If you miss a check-in, leave a gap. When you review the journal, look for observations you can point to by date and avoid filling in how you think you might have felt."] },
+      { heading: "Choose what to bring to a conversation", paragraphs: ["Pick two examples that capture what you want to discuss. You can show your clinician the dates, the notes, and what else was happening around the same time."] },
+    ],
+  },
+  {
+    slug: "medication-tracking-apps-features-that-matter", title: "Medication Tracking Apps: Features That Matter",
+    description: "A practical checklist for choosing a tool that fits your routine and privacy preferences.", category: "Medication tracking",
+    source: fdaList,
+    sections: [
+      { heading: "Start with the job you need the app to do", paragraphs: ["Name the one task you want to make easier, such as keeping your list current or finding your notes before an appointment. Try that task on the device you actually use. Pay attention to how easy it is to correct an entry and find it again.", "If reminders matter, check which reminder types are available on your device and whether they’re included with your plan. If sharing matters, try finding the export or sharing controls before you add personal information."] },
+      { heading: "Check what a useful record contains", paragraphs: ["Look for room to record the medication name, strength, directions, and dates. Think about whether supplements and over-the-counter products fit the same workflow. A date on an export helps you know when the list was current.", "If an app offers label scanning, check that you can review and correct the result before it’s saved. Try the steps with fictional data first so you understand the workflow."] },
+      { heading: "Read the privacy and account controls", paragraphs: ["Look for plain explanations of who can see entries, what happens when you share, and how to remove access or request deletion. Compare the free features and the terms shown at checkout before subscribing."] },
+    ],
+  },
+  {
+    slug: "how-to-create-a-personal-medication-timeline", title: "How to Create a Personal Medication Timeline",
+    description: "Give medication changes and personal observations a clear order without relying on memory.", category: "Medication tracking",
+    source: takingMedicines,
+    sections: [
+      { heading: "Separate events from observations", paragraphs: ["In one dated entry, write what changed, such as a medication start or a change confirmed with a clinician. In a separate entry, write what you noticed. Using separate notes makes it easier to explain which detail happened when.", "If you only remember the month, use the month. Add an exact day later if you can confirm it from a record."] },
+      { heading: "Keep the timeline readable", paragraphs: ["Use short headings, such as ‘Started,’ ‘Changed,’ or ‘Noticed.’ Add the source of a change when it helps, such as a pharmacy label or visit note. Put long reflections in the journal and link them by date.", "Review one month at a time. Pick the few entries that explain why you started keeping track, what you’re seeing now, and what you want to ask next."] },
+      { heading: "Turn the timeline into a visit summary", paragraphs: ["Write a one-sentence summary and bring the dated entries behind it. Keep your current medication list separate so it can be read quickly during the appointment."] },
+    ],
+  },
+  {
+    slug: "how-to-share-medication-experiences-anonymously", title: "How to Share Medication Experiences Anonymously",
+    description: "Share what helped you describe an experience while keeping identifying details private.", category: "Community",
+    source: { label: "MedMoods · Community Guidelines", href: "/community-guidelines" },
+    sections: [
+      { heading: "Decide what you want to share", paragraphs: ["Start with one observation you are comfortable discussing publicly. Use first-person language and say what happened in your situation. If the post includes a question, make it clear you’re inviting people to share their experiences.", "Keep detailed health history or information intended for a clinician in your private record. It can help to draft the post separately and read it once before publishing."] },
+      { heading: "Check for details that could identify someone", paragraphs: ["Look for names, email addresses, clinic names, exact addresses, and work or school details. Check the background of any image before sharing it. A label or appointment slip can contain identifying details even when your name is absent from the post itself.", "On MedMoods, Community posts do not display the account holder’s name or email. The details you choose to type still appear in the post, so review them as part of publishing."] },
+      { heading: "Keep replies focused on experience", paragraphs: ["Describe what you observed and ask open-ended questions. If someone offers treatment instructions, seek guidance from a licensed healthcare professional about your own care."] },
+    ],
+  },
+);
+
+export const draftArticles: Article[] = [
+  {
+    slug: "why-personal-medication-experiences-matter", title: "Why Personal Medication Experiences Matter", category: "Community",
+    description: "Capture the daily details you want to bring into a conversation about your medication.", source: niaVisit,
+    sections: [
+      { heading: "Notice what matters in your day", paragraphs: ["Write down one change in your routine that is worth mentioning, even if it sounds ordinary. Explain what you were doing when you noticed it and what you were able to do afterward."] },
+      { heading: "Take a short summary to your appointment", paragraphs: ["Choose one dated example and one question. Tell your clinician what you noticed and where you’re uncertain. Ask how they would like you to follow up."] },
+    ],
+  },
+  {
+    slug: "medication-and-supplement-journal", title: "How to Keep a Medication and Supplement Journal", category: "Medication tracking",
+    description: "Record supplements and medications together while keeping the details easy to compare.", source: fdaList,
+    sections: [
+      { heading: "Copy what’s on the label", paragraphs: ["Write the product name and strength or serving information. Keep a separate note of how you actually use it. If you switch brands or formulations, log the date so the entry remains accurate."] },
+      { heading: "Make questions easy to find", paragraphs: ["Keep your questions in a separate column. Take an up-to-date copy of the full list to a visit or pharmacy conversation so you can review everything together."] },
+    ],
+  },
+  {
+    slug: "care-partner-medication-organization", title: "How Care Partners Can Help With Medication Organization", category: "Doctor visits",
+    description: "Agree on a small, useful task and share only the details the person chooses.", source: niaVisit,
+    sections: [
+      { heading: "Agree on what help looks like", paragraphs: ["Ask whether a reminder about an appointment, help organizing a list, or taking notes at a visit would be useful. Agree on which details can be shared and when to revisit the arrangement."] },
+      { heading: "Make follow-up clear", paragraphs: ["After a visit, compare notes and confirm whom to contact about follow-up questions. Keep changes to the medication list dated and review sharing preferences whenever roles change."] },
+    ],
+  },
+  {
+    slug: "how-to-organize-your-medication-history", title: "How to Organize Your Medication History", category: "Medication tracking",
+    description: "Separate current medications, past changes, and details you still need to confirm.", source: takingMedicines,
+    sections: [
+      { heading: "Make current and past sections", paragraphs: ["Keep the current list short and easy to find. Move past entries to a separate section with the dates you know. If you find conflicting details, write a question instead of overwriting one record with a guess."] },
+      { heading: "Keep track of where a date came from", paragraphs: ["A pharmacy label, patient portal, or visit note may help confirm a date. Mark estimates clearly and bring unresolved questions to your clinician or pharmacist."] },
+    ],
+  },
+  {
+    slug: "medmoods-medication-experience-platform", title: "MedMoods: A Medication Experience Platform for Everyday Life", category: "Community",
+    description: "Explore the tools for tracking medication experiences, reflecting on changes, and preparing for visits.", source: { label: "MedMoods · Features", href: "/features" },
+    sections: [
+      { heading: "Start with a record you can come back to", paragraphs: ["Use a medication card for information you want to find later. Try the daily mood check-in and decide which details you want to keep in your own notes."] },
+      { heading: "Choose the next thing you want to explore", paragraphs: ["Browse Community for shared experiences, or watch the walkthrough to see how the tools fit together. The web app and the Android app are available from the MedMoods homepage."] },
+    ],
+  },
+];
+
+export const featuredSlug = "how-to-start-a-medication-journal";
+
+const imageByCategory: Record<string, { image: string; imageAlt: string }> = {
+  "Medication tracking": { image: "/insight/medication-routine.jpg", imageAlt: "Hands organizing medication beside a teal glass of water" },
+  "Mood tracking": { image: "/today-home.jpg", imageAlt: "MedMoods Today screen with the daily mood check-in" },
+  "Side effects": { image: "/medication-card-details-png.png", imageAlt: "A medication card in MedMoods" },
+  "Doctor visits": { image: "/journey.png", imageAlt: "MedMoods Journey screen" },
+  Community: { image: "/feed.png", imageAlt: "MedMoods Community screen" },
+};
+
+export function articleImage(article: Article) {
+  return article.image && article.imageAlt
+    ? { image: article.image, imageAlt: article.imageAlt }
+    : imageByCategory[article.category] ?? imageByCategory["Medication tracking"];
+}
+
+export function readingTime(article: Article) {
+  const words = article.sections.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs]).join(" ").trim().split(/\s+/).length;
+  return Math.max(1, Math.ceil(words / 220));
+}

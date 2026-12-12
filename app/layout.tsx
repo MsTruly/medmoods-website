@@ -3,6 +3,7 @@ import "./globals.css";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
+  verification: { google: "Cvh8r_Jv-vH4IwNZ55TXBUBmQeWoqaFB_GDFADi3jmk" },
   metadataBase: new URL(siteUrl),
   title: "MedMoods — Medication Experience Platform",
   openGraph: { title: "MedMoods — Real Experiences. Real People.", description: "Track medication experiences, share anonymously with the community and prepare for doctor visits. Available on web and Android.", url: siteUrl, siteName: "MedMoods", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "MedMoods — Real Experiences. Real People." }] },
