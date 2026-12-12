@@ -22,7 +22,7 @@ The keyword choices below are qualitative observations from reviewing English se
 | Medication history | how to organize your medication history | organize past and current records | Follow-up draft |
 | MedMoods overview | MedMoods medication experience app | brand and product discovery | Follow-up draft |
 
-Editorial access uses the existing MedMoods Supabase Auth project. Configure `BLOG_SUPABASE_URL` and `BLOG_SUPABASE_PUBLISHABLE_KEY` in the marketing deployment and grant editor membership to an explicitly selected account. `BLOG_NEWSLETTER_SIGNUP_URL` enables the link to a hosted opt-in form. `BLOG_LAUNCH_DATE` is set when the launch articles go public.
+Editorial access uses the existing MedMoods Supabase Auth project. Configure `BLOG_SUPABASE_URL` and `BLOG_SUPABASE_PUBLISHABLE_KEY` in the marketing deployment and grant editor membership to an explicitly selected account. The newsletter collects opt-ins in Supabase. Sending campaigns and including unsubscribe links require a configured email campaign workflow. `BLOG_LAUNCH_DATE` is set when the launch articles go public.
 
 Measure organic search in the canonical URL-prefix property. Review indexed pages, impressions, clicks and queries for the homepage and the /blog path. Compare the first full 28-day period with the following period once both are available. The XML sitemap and URL Inspection help with discovery and do not establish indexing.
 
