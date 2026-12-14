@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "@/lib/site";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy | MedMoods",
-  description: "Learn how MedMoods uses essential browser storage, optional analytics and privacy preferences.",
-  alternates: { canonical: "https://www.medmoods.com/cookies" },
-};
+export const metadata = publicPageMetadata(
+  "/cookies",
+  "Cookie Policy | MedMoods",
+  "Learn how MedMoods uses essential browser storage, optional analytics and privacy preferences.",
+);
 export default function CookiesPage() {
   return <><NavBar/><main className="mx-auto max-w-3xl px-6 py-16">
     <h1 className="text-3xl font-bold text-ink">Cookie Policy</h1>
