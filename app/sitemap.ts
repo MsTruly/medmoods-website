@@ -5,7 +5,7 @@ import { publicArticles } from "./blog/published";
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const publicPages = ["/", "/about", "/blog", "/blog/editorial", "/community-guidelines", "/contact", "/download", "/faq", "/features", "/privacy", "/terms"];
+  const publicPages = ["/", "/about", "/blog", "/blog/editorial", "/community-guidelines", "/contact", "/cookies", "/download", "/faq", "/features", "/privacy", "/terms"];
   const articles = await publicArticles();
   return [
     ...publicPages.map((path) => ({ url: `${siteUrl}${path}` })),

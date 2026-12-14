@@ -3,6 +3,9 @@ import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Terms of Service — MedMoods",
+  description: "Read the MedMoods Terms of Service and eligibility requirements.",
+  alternates: { canonical: "/terms" },
+  openGraph: { url: "https://www.medmoods.com/terms", description: "Read the MedMoods Terms of Service and eligibility requirements." },
 };
 
 const Mail = () => (
