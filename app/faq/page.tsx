@@ -4,6 +4,9 @@ import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata = {
   title: "FAQ & Help — MedMoods",
+  description: "Find answers about MedMoods access, features and account options.",
+  alternates: { canonical: "/faq" },
+  openGraph: { url: "https://www.medmoods.com/faq", description: "Find answers about MedMoods access, features and account options." },
 };
 
 export default function FaqPage() {

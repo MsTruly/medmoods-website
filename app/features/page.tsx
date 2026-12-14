@@ -6,6 +6,9 @@ import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Features — MedMoods",
+  description: "Explore MedMoods medication tracking, anonymous community sharing and optional premium tools.",
+  alternates: { canonical: "/features" },
+  openGraph: { url: "https://www.medmoods.com/features", description: "Explore MedMoods medication tracking, anonymous community sharing and optional premium tools." },
 };
 
 function ShieldIcon({ className = "" }: { className?: string }) {

@@ -3,6 +3,7 @@ import Image from "next/image";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import PromoVideo from "@/components/PromoVideo";
+import { siteUrl } from "@/lib/site";
 import { AccessButtons, AccessNote, PrivacyNote, WEB_APP } from "@/components/CampaignAccess";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -18,8 +19,17 @@ const questions = [
   ["Do I need to provide my email to get started?","You can begin with an anonymous account without providing an email. Linking an email helps you recover your account and access subscription options."],
   ["Who can use MedMoods?","MedMoods is intended for adults aged 18 and older. The Google Play content rating is separate from account eligibility."],
 ];
+const homepageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "MedMoods", url: siteUrl, logo: `${siteUrl}/medmoods-icon-v2-180.png` },
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "MedMoods", url: siteUrl, publisher: { "@id": `${siteUrl}/#organization` } },
+  ],
+};
+
 export default function Home() {
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageSchema) }} />
     <NavBar />
     <main>
       <section className="overflow-hidden bg-[#EEF7F4] px-5 py-14 sm:px-8 sm:py-24">

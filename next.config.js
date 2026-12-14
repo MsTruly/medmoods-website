@@ -13,6 +13,14 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  async redirects() {
+    return [{
+      source: "/:path*",
+      has: [{ type: "host", value: "medmoods-website.vercel.app" }],
+      destination: "https://www.medmoods.com/:path*",
+      permanent: true,
+    }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
