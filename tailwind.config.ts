@@ -12,7 +12,7 @@ const config: Config = {
                             "primary-dark": "#1E5957",
                             mint: "#EAF4F2",
                             ink: "#1F3A3D",
-                            muted: "#6B7878",
+                            muted: "#5E6C6C",
                   },
           },
     },
