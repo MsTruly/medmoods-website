@@ -1,12 +1,12 @@
+import { publicPageMetadata } from "@/lib/site";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "Community Guidelines — MedMoods",
-  description: "Read the guidelines for responsible medication experience sharing in MedMoods.",
-  alternates: { canonical: "/community-guidelines" },
-  openGraph: { url: "https://www.medmoods.com/community-guidelines", description: "Read the guidelines for responsible medication experience sharing in MedMoods." },
-};
+export const metadata = publicPageMetadata(
+  "/community-guidelines",
+  "Community Guidelines — MedMoods",
+  "Read the guidelines for responsible medication experience sharing in MedMoods.",
+);
 
 export default function CommunityGuidelinesPage() {
   return (

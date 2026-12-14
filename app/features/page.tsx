@@ -1,15 +1,15 @@
+import { publicPageMetadata } from "@/lib/site";
 import type React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "Features — MedMoods",
-  description: "Explore MedMoods medication tracking, anonymous community sharing and optional premium tools.",
-  alternates: { canonical: "/features" },
-  openGraph: { url: "https://www.medmoods.com/features", description: "Explore MedMoods medication tracking, anonymous community sharing and optional premium tools." },
-};
+export const metadata = publicPageMetadata(
+  "/features",
+  "Features — MedMoods",
+  "Explore MedMoods medication tracking, anonymous community sharing and optional premium tools.",
+);
 
 function ShieldIcon({ className = "" }: { className?: string }) {
   return (

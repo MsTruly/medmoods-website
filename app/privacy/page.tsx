@@ -1,12 +1,12 @@
+import { publicPageMetadata } from "@/lib/site";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "Privacy Policy — MedMoods",
-  description: "Learn how MedMoods handles personal information and medication experience data.",
-  alternates: { canonical: "/privacy" },
-  openGraph: { url: "https://www.medmoods.com/privacy", description: "Learn how MedMoods handles personal information and medication experience data." },
-};
+export const metadata = publicPageMetadata(
+  "/privacy",
+  "Privacy Policy — MedMoods",
+  "Learn how MedMoods handles personal information and medication experience data.",
+);
 
 const Mail = () => (
   <a href="mailto:care@medmoods.com" className="text-primary hover:underline">

@@ -1,13 +1,13 @@
+import { publicPageMetadata } from "@/lib/site";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 
-export const metadata = {
-  title: "FAQ & Help — MedMoods",
-  description: "Find answers about MedMoods access, features and account options.",
-  alternates: { canonical: "/faq" },
-  openGraph: { url: "https://www.medmoods.com/faq", description: "Find answers about MedMoods access, features and account options." },
-};
+export const metadata = publicPageMetadata(
+  "/faq",
+  "FAQ & Help — MedMoods",
+  "Find answers about MedMoods access, features and account options.",
+);
 
 export default function FaqPage() {
   return (

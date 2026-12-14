@@ -1,12 +1,12 @@
+import { publicPageMetadata } from "@/lib/site";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "About — MedMoods",
-  description: "Learn about MedMoods, a medication experience platform for adults.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: "https://www.medmoods.com/about", description: "Learn about MedMoods, a medication experience platform for adults." },
-};
+export const metadata = publicPageMetadata(
+  "/about",
+  "About — MedMoods",
+  "Learn about MedMoods, a medication experience platform for adults.",
+);
 
 export default function AboutPage() {
   return (
