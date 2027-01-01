@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AccessButtons } from "./CampaignAccess";
 
-const walkthroughVideoId = "xOrHAPH3bl4";
+const walkthroughVideoId = "ABEB2wyHC20";
 
 export default function PromoVideo() {
   const [videoLoaded, setVideoLoaded] = useState(false);
@@ -28,7 +28,7 @@ export default function PromoVideo() {
           aria-describedby="walkthrough-privacy"
           onClick={() => setVideoLoaded(true)}
           className="grid aspect-video min-h-[200px] w-full place-items-center rounded-xl bg-cover bg-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          style={{ backgroundImage: "url('/medmoods-walkthrough-poster.jpg')" }}
+          style={{ backgroundImage: "url('/medmoods-professional-walkthrough-poster.svg')" }}
         >
           <span className="rounded-lg bg-[#0B2625] px-4 py-3 font-semibold text-white">Load YouTube video</span>
         </button>}
